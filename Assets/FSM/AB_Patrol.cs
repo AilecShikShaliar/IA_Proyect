@@ -27,6 +27,11 @@ public class AB_Patrol : StateMachineBehaviour
         {
             ChooseAction(animator);
         }
+        //Si deceta un objeto pegriloso en algún momento, pasa al estado FLEE
+        if (npc.DetectDanger() != null)
+        {
+            animator.SetBool("IsFlee", true);
+        }
     }
 
     void ChooseAction(Animator animator)
