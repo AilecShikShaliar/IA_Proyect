@@ -65,6 +65,11 @@ public class AB_Flee : StateMachineBehaviour
 
     private Vector3 GetRunAwayPosition(Animator anim)
     {
+        if (npc.DetectDanger() == null)
+        {
+            
+            return npc.GetRandomPosition();
+        }
         //Calcular la direcció en la que e encuentra el objeto peligroso
         Vector3 direction = anim.transform.position - npc.DetectDanger().position;
         //Calcular rotación aleatoria

@@ -38,7 +38,7 @@ public class AB_Patrol : StateMachineBehaviour
     {
         int choose = Random.Range(1, 11);
         //70% de probabilidad de hacer sus necesidades básicas, 30% de volver a IDLE
-        if(choose <= 7)
+        if(choose <= 3)
         {
             animator.SetBool("IsSayori", true);
         }
