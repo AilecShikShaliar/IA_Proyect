@@ -1,16 +1,20 @@
 using UnityEngine;
 
-public class State : MonoBehaviour
+//abstract srive para indicar que esta clase sólo sirve para heredar de ella
+public abstract class State
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public string name = "State";
 
-    // Update is called once per frame
-    void Update()
+   public virtual void OnEnter()
     {
-        
+
+    }
+    public virtual void OnUpdate()
+    {
+
+    }
+    public virtual void OnExit()
+    {
+
     }
 }

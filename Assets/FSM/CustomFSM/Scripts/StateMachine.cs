@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class StateMachine 
+{
+    public State currentState;
+   //Valedon: Hola
+   //Zarek: Hola
+   //Valdeon: hacemos el amor?
+   //Zarek: Si
+   //E hicieron el amor
+   //Fin
+
+    public void ChangeState(State newState)
+    {
+        //Salir del estado en el que se encuentre
+        if(currentState != null)
+        {
+            currentState.OnExit();
+        }
+       
+        //Asignar el nuevo estado
+        currentState = newState;
+        //Llamar al OnEnter del nuevo estado actuals
+        currentState.OnEnter();
+    }
+
+    public void Update()
+    {
+        currentState.OnUpdate();
+    }
+}
