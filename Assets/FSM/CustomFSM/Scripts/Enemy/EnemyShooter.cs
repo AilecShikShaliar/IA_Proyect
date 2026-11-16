@@ -16,10 +16,14 @@ public class EnemyShooter : MonoBehaviour
         _stateMachine = new StateMachine();
         //Empezar en un estado
         _stateMachine.ChangeState(_patrol);
-        //Asignar los estados a cambiar cuando se cumplan condiciones 
-        _patrol.Setup(_stateMachine, _alert);
-        _alert.Setup(_stateMachine, _combat);
 
+        //Configurar las transiciones
+        //PATROL --> ALERT
+        _stateMachine.AddTransition(_patrol, _alert, TransitionType.PlayerDetected);
+        //ALERT --> COMBAT
+        _stateMachine.AddTransition(_alert, _combat, TransitionType.PlayerDetected);
+        //ALERT --> PATROL
+        _stateMachine.AddTransition(_alert, _patrol, TransitionType.PlayerDetected);
     }
 
   

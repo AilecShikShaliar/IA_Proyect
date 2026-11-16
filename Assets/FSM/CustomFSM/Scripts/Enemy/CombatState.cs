@@ -25,7 +25,7 @@ public class CombatState : State
         agent.stoppingDistance += attackRange;
     }
 
-    public override void OnUpdate()
+    public override TransitionType OnUpdate()
     {
         agent.SetDestination(target.position);
 
@@ -38,6 +38,7 @@ public class CombatState : State
         }
         //Mirar hacia el objetivo
         LookAtPlayer(targetDir);
+        return TransitionType.None;
     }
     public override void OnExit()
     {

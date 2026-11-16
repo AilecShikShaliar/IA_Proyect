@@ -32,7 +32,7 @@ public class PatrolState : State
 
 
     }
-    public override void OnUpdate()
+    public override TransitionType OnUpdate()
     {
         Vector3 direction = waypoints[waypointsIndex].position - agent.transform.position;
         direction.y = 0;
@@ -57,20 +57,18 @@ public class PatrolState : State
 
         }
         //Detectar target continuamente
-        DetectTarget();
-    }
-
-    void DetectTarget()
-    {
         //Detecta a su alrededor con un Overlap.Si detecta al jugador , cambia de estado
         Collider[] targets = Physics.OverlapSphere(agent.transform.position, detectionRange, detectionLayer);
         if (targets.Length > 0)
         {
-            sm.ChangeState(stateToChange);
+            return TransitionType.PlayerDetected;
 
         }
+
+        return TransitionType.None;
     }
 
+   
   
 
 
