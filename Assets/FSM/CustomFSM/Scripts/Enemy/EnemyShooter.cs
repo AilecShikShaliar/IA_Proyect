@@ -6,6 +6,8 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private PatrolState _patrol;
     [SerializeField] private CombatState _combat;
     [SerializeField] private AlertState _alert;
+    [SerializeField] private FindCoverState _findCover;
+
 
     private StateMachine _stateMachine;
   
@@ -15,7 +17,7 @@ public class EnemyShooter : MonoBehaviour
         //Crear y guardar una máquina de estado
         _stateMachine = new StateMachine();
         //Empezar en un estado
-        _stateMachine.ChangeState(_patrol);
+        _stateMachine.ChangeState(_findCover);
 
         //Configurar las transiciones
         //PATROL --> ALERT
