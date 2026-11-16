@@ -1044,6 +1044,14 @@ MonoBehaviour:
     attackRange: 6
     timeToAttack: 0.5
     rotationSpeed: 5
+  _alert:
+    name: ALERT
+    hearingRange: 10
+    visionAngle: 90
+    detectionLayer:
+      serializedVersion: 2
+      m_Bits: 64
+    agent: {fileID: 1724841587}
 --- !u!136 &1724841589
 CapsuleCollider:
   m_ObjectHideFlags: 0
