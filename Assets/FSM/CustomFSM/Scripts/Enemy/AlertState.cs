@@ -12,8 +12,10 @@ public class AlertState : State
     public LayerMask detectionLayer;
     public NavMeshAgent agent;
     private Transform player;
+   
     public override void OnEnter()
     {
+        
         //Va a la última posición en la que vió al jugador (la posición en la que esté en ese momento)
         player = GameObject.FindWithTag("Player").transform;
         //Va a la última posición den la que vio al juador (la posición en la que esté en ese momento)
