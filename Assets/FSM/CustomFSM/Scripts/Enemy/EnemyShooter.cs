@@ -7,6 +7,8 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] private CombatState _combat;
     [SerializeField] private AlertState _alert;
     [SerializeField] private FindCoverState _findCover;
+    [SerializeField] private RecoveringState _recovering;
+
 
 
     private StateMachine _stateMachine;
@@ -17,7 +19,7 @@ public class EnemyShooter : MonoBehaviour
         //Crear y guardar una máquina de estado
         _stateMachine = new StateMachine();
         //Empezar en un estado
-        _stateMachine.ChangeState(_findCover);
+        _stateMachine.ChangeState(_patrol);
 
         //Configurar las transiciones
         //PATROL --> ALERT
@@ -25,7 +27,13 @@ public class EnemyShooter : MonoBehaviour
         //ALERT --> COMBAT
         _stateMachine.AddTransition(_alert, _combat, TransitionType.PlayerDetected);
         //ALERT --> PATROL
-        _stateMachine.AddTransition(_alert, _patrol, TransitionType.PlayerDetected);
+        _stateMachine.AddTransition(_alert, _patrol, TransitionType.PlayerLost);
+        //FIND COVER ----> RECOVERING
+        _stateMachine.AddTransition(_findCover, _recovering, TransitionType.BehindCover);
+        //RECOVERING ---> COMBAT
+        _stateMachine.AddTransition(_recovering,_combat, TransitionType.Timeout);
+        //COMBAT ---> FIND COVER
+        _stateMachine.AddTransition(_combat, _findCover, TransitionType.OutOfCombat);
     }
 
   

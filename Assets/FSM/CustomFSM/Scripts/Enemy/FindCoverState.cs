@@ -15,6 +15,7 @@ public class FindCoverState : State
     public float normalDisplacement = 2f;
     public Transform player;
     
+    
 
     public override void OnEnter()
     {

@@ -11,6 +11,12 @@ public class AlertState : State
     public float visionAngle = 90;
     public LayerMask detectionLayer;
     public NavMeshAgent agent;
+
+    //Capas para los obstaculos que tapan la visión
+    public LayerMask obstacleLayer;
+    //
+    public Vector3 eyePosOffset;
+
     private Transform player;
    
     public override void OnEnter()
@@ -38,7 +44,7 @@ public class AlertState : State
             if (dotProduct > Mathf.Cos(visionAngle * 0.5f * Mathf.Deg2Rad))
             {
                 //Si detecta al jugador (Zanka)devue+lve transición a PLAYER* DETECTED*
-                return TransitionType.PlayerLost;
+                return TransitionType.PlayerDetected;
             }
         }
         //Si llega a la posición donde ve a : Zanka

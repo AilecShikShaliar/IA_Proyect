@@ -1092,6 +1092,7 @@ GameObject:
   - component: {fileID: 1724841591}
   - component: {fileID: 1724841590}
   - component: {fileID: 1724841589}
+  - component: {fileID: 1724841593}
   - component: {fileID: 1724841588}
   - component: {fileID: 1724841587}
   m_Layer: 0
@@ -1158,6 +1159,7 @@ MonoBehaviour:
     attackRange: 6
     timeToAttack: 0.5
     rotationSpeed: 5
+    shoot: {fileID: 1724841593}
   _alert:
     name: ALERT
     hearingRange: 10
@@ -1177,6 +1179,13 @@ MonoBehaviour:
     minimunDotProduct: -0.5
     normalDisplacement: 2
     player: {fileID: 0}
+  _recovering:
+    name: RECOVERING
+    recoverTimeInterval: {x: 2, y: 4}
+    transform: {fileID: 1724841592}
+    recoveringSpeed: 200
+    afterRecoverPrefabs: {fileID: 919132149155446097, guid: 5008d88b1076b5e4db9c01a3ffbc277b, type: 3}
+    shoot: {fileID: 1724841593}
 --- !u!136 &1724841589
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1273,6 +1282,22 @@ Transform:
   - {fileID: 1979012602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1724841593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724841586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eb7d2c6c83adac4cacc82f2702eaaf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShoot
+  slowDamage: 30
+  Spread: {x: 0, y: 0, z: 0}
+  currentAmo: 0
+  maxAno: 10
 --- !u!1 &1979012601
 GameObject:
   m_ObjectHideFlags: 0
