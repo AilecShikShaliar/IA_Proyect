@@ -43,8 +43,13 @@ public class AlertState : State
             //Comprobar si está en un grado de visión
             if (dotProduct > Mathf.Cos(visionAngle * 0.5f * Mathf.Deg2Rad))
             {
-                //Si detecta al jugador (Zanka)devue+lve transición a PLAYER* DETECTED*
-                return TransitionType.PlayerDetected;
+                if(IsTagetInSight(dirToTarget) == true)
+                {
+                    //Si detecta al jugador (Zanka)devue+lve transición a PLAYER* DETECTED*
+                    return TransitionType.PlayerDetected;
+
+                }
+                
             }
         }
         //Si llega a la posición donde ve a : Zanka
