@@ -59,6 +59,14 @@ public class AlertState : State
 
         return TransitionType.None;
     }
+    //Devuelve true o flase según si tiene línea de visión con el objetivo o no
+    bool IsTagetInSight(Vector3 dirToTarget)
+    {
+        Debug.DrawRay(agent.transform.position + eyePosOffset, dirToTarget, Color.bisque);
+        //el jugador es visible si el rayo que compruba obstáculos No detecta mada
+        return Physics.Raycast(agent.transform.position + eyePosOffset, 
+            dirToTarget.normalized, dirToTarget.magnitude, obstacleLayer);
+    }
     
    
 
