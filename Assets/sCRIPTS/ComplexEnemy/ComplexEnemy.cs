@@ -27,7 +27,6 @@ public class ComplexEnemy : MonoBehaviour
     [SerializeField] private Vector2 attackTimeInterval = new Vector2(2, 3);
 
     private float timeToMoveAround;
-
     private NavMeshAgent agent;
     private float timeToAttacK;
 
