@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerAttacktDetectror : MonoBehaviour
@@ -21,11 +22,28 @@ public class PlayerAttacktDetectror : MonoBehaviour
     //Como se va a usar desde otros scripts, devuelve TRUE si detecta ataque 
     public bool Detect()
     {
+        //Si no puede detectar, siempre devuelve FALSE
+        if(canDectect == false)
+        {
+            return false;
+        }
         Collider[] colliders = Physics.OverlapBox(transform.position +
             transform.TransformDirection(originOfftarget),
             detectorSize *.5f, transform.rotation,
             detectionLayers);
-        return colliders.Length > 0;
+        if(colliders.Length > 0)
+        {
+            canDectect = false;
+            StartCoroutine(EnableDetectionCrt());
+            return true;
+        }
+        return false;
+    }
+
+    IEnumerator EnableDetectionCrt()
+    {
+        yield return new WaitForSeconds(detectionCooldown);
+        canDectect = true;
     }
 
 }

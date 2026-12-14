@@ -53,13 +53,17 @@ public class ComplexEnemy : MonoBehaviour
       
         switch (state)
         {
+            //COMBAT
             case EnemyState.Combat:
                 MoveAroundTarget();
                 LookAttarget();
                 TrytoAttack();
+                DetectPlayerAttack();
                 break;
+            //ATACANDO
             case EnemyState.Attacking:
                 break;
+            //
             case EnemyState.Blocking
                :
                 break;
@@ -107,6 +111,8 @@ public class ComplexEnemy : MonoBehaviour
         if(Random.Range(0f, 1)<= blockChance)
         {
             Debug.Log("Bro towa debería estar con madarame");
+            //Cambiamos el etado a BLOQUEANDO
+            state = EnemyState.Blocking;
         }
     }
 
