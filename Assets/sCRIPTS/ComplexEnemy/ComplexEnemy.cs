@@ -25,18 +25,24 @@ public class ComplexEnemy : MonoBehaviour
     [SerializeField] private float attackStopDistance = 1.5f;
     //tiempo aleatorio antes de atacar
     [SerializeField] private Vector2 attackTimeInterval = new Vector2(2, 3);
+    //probabilidad de bloquear un ataque cuando lo detecta
+    [SerializeField] private float blockChance = .5f;
+
 
     private float timeToMoveAround;
-    private NavMeshAgent agent;
     private float timeToAttacK;
+
+    private NavMeshAgent agent;
+    private PlayerAttacktDetectror attacktDetectror;
+   
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        attacktDetectror = GetComponent<PlayerAttacktDetectror>();
         //No queremos que el agente mire hacia donde se mueve mientras está en combate
         agent.updateRotation = false;
-
-       agent.speed = combatMovementSpeed;
+        agent.speed = combatMovementSpeed;
         //para que no ataque nada mas empezar el combate, se incializa el timer
         timeToAttacK = Time.time + Random.Range(attackTimeInterval.x, attackTimeInterval.y);
     }
@@ -85,6 +91,23 @@ public class ComplexEnemy : MonoBehaviour
 
         //cuando ha terminado de atacar vuelve a inicializar el pene no se que ha dicho fran se me ha olvidado perdon my bañera no se
         timeToAttacK = Time.time + Random.Range(attackTimeInterval.x, attackTimeInterval.y);
+    }
+
+    void DetectPlayerAttack()
+    {
+        bool attacktDetected = attacktDetectror.Detect();
+        if(attacktDetected == true)
+        {
+            TrytoAttack();
+        }
+    }
+    void TryToBlockAttack()
+    {
+        //calcula si bloquea el ataque o no
+        if(Random.Range(0f, 1)<= blockChance)
+        {
+            Debug.Log("Bro towa debería estar con madarame");
+        }
     }
 
     void LookAttarget()
