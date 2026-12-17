@@ -9,7 +9,7 @@ public class ComplexEnemy : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [Header("COMBAT")]
-    [SerializeField] private EnemyState state;
+    public EnemyState state;
     //Distancia en la cual empeizar a estar en rango de "combate" y moverse alrededor poco a poco
     [SerializeField] private float combatRange = 3;
     //Posibles valores de rotación para calcular  la posición alrededor del objetivo
@@ -34,10 +34,12 @@ public class ComplexEnemy : MonoBehaviour
 
     private NavMeshAgent agent;
     private PlayerAttacktDetectror attacktDetectror;
-   
+
+    private Animator anim;
 
     void Start()
     {
+        anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         attacktDetectror = GetComponent<PlayerAttacktDetectror>();
         //No queremos que el agente mire hacia donde se mueve mientras está en combate
@@ -102,7 +104,7 @@ public class ComplexEnemy : MonoBehaviour
         bool attacktDetected = attacktDetectror.Detect();
         if(attacktDetected == true)
         {
-            TrytoAttack();
+            TryToBlockAttack();
         }
     }
     void TryToBlockAttack()
@@ -110,10 +112,18 @@ public class ComplexEnemy : MonoBehaviour
         //calcula si bloquea el ataque o no
         if(Random.Range(0f, 1)<= blockChance)
         {
-            Debug.Log("Bro towa debería estar con madarame");
+           
             //Cambiamos el etado a BLOQUEANDO
             state = EnemyState.Blocking;
+            //Activar a la animacion de bloqueo
+            anim.SetTrigger("Block");
         }
+    }
+
+    public void EndBlock()
+    {
+        //Cambiamos el estado a COMBATE
+        state = EnemyState.Combat;
     }
 
     void LookAttarget()
